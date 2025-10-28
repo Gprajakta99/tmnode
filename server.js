@@ -12,23 +12,23 @@ import isAdmin from "./middelware/isAdmin.js";
 dotenv.config();
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 5000;
 const SECRET_KEY = process.env.JWT_SECRET || "your_secret_key";
 
-app.use(cors());
+
+app.use(cors({
+  origin: "http://localhost:5173", // 👈 replace with your React app port
+  credentials: true,
+}));
+
 app.use(express.json());
 
+
 // Connect MongoDB
-const connectDB = async () => {
-  try {
-    await mongoose.connect(process.env.MONGO_URI);
-    console.log("MongoDB connected");
-  } catch (err) {
-    console.error("MongoDB connection failed:", err.message);
-    process.exit(1);
-  }
-};
+import connectDB from "./config/db.js";
 connectDB();
+
+
 
 // Register
 app.post("/register", async (req, res) => {
